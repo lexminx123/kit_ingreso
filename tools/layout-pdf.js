@@ -330,8 +330,9 @@ class PdfLayout {
     const interlinea = 12.5;
     const pad = 4;
     const cajas = [];
+    const estilo = this.colorTabla;
 
-    for (const fila of filas) {
+    for (const [indice, fila] of filas.entries()) {
       const fuente = fila.cabecera ? this.fuenteNegrita : this.fuente;
       const celdas = [];
       for (let c = 0; c < cols; c += 1) {
@@ -341,19 +342,24 @@ class PdfLayout {
       const maxLineas = Math.max(1, ...celdas.map((l) => l.length));
       const alto = maxLineas * interlinea + 2 * pad;
 
-      this.asegurar(alto);
+      const primeraFila = estilo && fila.cabecera && filas[indice + 1];
+      const altoPrimeraFila = primeraFila ? Math.max(1, ...primeraFila.celdas.map((valor) =>
+        this.envolver(valor, this.fuente, tamano, anchoCol - 2 * pad).length,
+      )) * interlinea + 2 * pad : 0;
+      this.asegurar(alto + altoPrimeraFila);
       const top = this.y;
       const bottom = top - alto;
 
       for (let c = 0; c < cols; c += 1) {
         const x = this.margen + c * anchoCol;
-        if (fila.cabecera) {
+        const fondo = fila.cabecera ? (estilo?.cabecera || COLOR.cabecera) : (indice % 2 === 0 ? estilo?.alterna : undefined);
+        if (fondo) {
           this.page.drawRectangle({
             x,
             y: bottom,
             width: anchoCol,
             height: alto,
-            color: COLOR.cabecera,
+            color: fondo,
           });
         }
         this.page.drawRectangle({
@@ -361,7 +367,7 @@ class PdfLayout {
           y: bottom,
           width: anchoCol,
           height: alto,
-          borderColor: COLOR.rejilla,
+          borderColor: estilo?.rejilla || COLOR.rejilla,
           borderWidth: 0.5,
         });
         celdas[c].forEach((linea, i) => {
@@ -370,7 +376,7 @@ class PdfLayout {
             y: top - pad - (i + 1) * interlinea + 3,
             size: tamano,
             font: fuente,
-            color: COLOR.texto,
+            color: (fila.cabecera && estilo?.textoCabecera) || COLOR.texto,
           });
         });
       }

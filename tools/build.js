@@ -163,7 +163,7 @@ async function construir(trabajo, opts = {}) {
   fs.writeFileSync(destinoDocx, buffer);
   console.log(`OK ${trabajo.id} -> ${destinoDocx} (${buffer.length} bytes)`);
 
-  const pdf = await renderPdf(bloques, { empresa: definicion.empresa });
+  const pdf = await renderPdf(bloques, { empresa: definicion.empresa, ...definicion.pdf });
   fs.mkdirSync(path.dirname(destinoPdf), { recursive: true });
   fs.writeFileSync(destinoPdf, pdf);
   console.log(`OK ${trabajo.id} -> ${destinoPdf} (${pdf.length} bytes)`);

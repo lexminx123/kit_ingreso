@@ -1,0 +1,51 @@
+{
+  "slug": "alika_pets",
+  "marca": "ALIKA PETS",
+  "empresa": "GRUPO CAVAL 1003, C.A.",
+  "rif": "J501662533",
+  "domicilio": "Los Teques, Estado Miranda",
+  "domicilio_completo": "Av. Francisco de Miranda, Local N.º 1, Sector Francisco de Miranda, Los Teques, Estado Miranda, Zona Postal 1201",
+  "representante": {
+    "nombre": "Esnatlim Elena Simoza",
+    "ci": "[COMPLETAR]",
+    "cargo": "Directora Gerente"
+  },
+  "actividad": "Clínica veterinaria, tienda de mascotas y peluquería canina",
+  "remuneracion": {
+    "total_usd": 0,
+    "periodicidad": "[COMPLETAR]",
+    "esquema": [],
+    "base_prestaciones_usd": 0
+  },
+  "jornada": {
+    "tipo": "[COMPLETAR]",
+    "horas_diarias": 0,
+    "horas_semanales": 0,
+    "detalle": "[COMPLETAR]"
+  },
+  "cargos": [
+    {
+      "id": "mantenimiento",
+      "nombre": "Mantenimiento",
+      "area": "mantenimiento de instalaciones",
+      "sueldo_base_usd": 0,
+      "funciones": [
+        "Ejecutar las labores de mantenimiento y acondicionamiento de las áreas asignadas.",
+        "Ordenar y conservar los insumos, útiles y equipos de trabajo, y reportar daños o fallas.",
+        "Cumplir las instrucciones de seguridad e higiene y comunicar incidentes a la gerencia."
+      ]
+    },
+    {
+      "id": "auxiliar_veterinario",
+      "nombre": "Auxiliar veterinario",
+      "area": "clínica veterinaria",
+      "sueldo_base_usd": 0,
+      "funciones": [
+        "Asistir al personal médico veterinario en la atención y el manejo de pacientes bajo su supervisión.",
+        "Preparar y ordenar el área de atención, los materiales y los equipos requeridos.",
+        "Apoyar el registro interno de la atención y reportar al personal médico cualquier cambio o incidente.",
+        "Cumplir los protocolos de seguridad, higiene, custodia de expedientes y manejo de desechos del centro."
+      ]
+    }
+  ]
+}

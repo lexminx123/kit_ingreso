@@ -42,12 +42,14 @@ function nombreBase(label) {
  */
 async function renderPdf(blocks, options = {}) {
   const doc = await PDFDocument.create();
-  const layout = new PdfLayout(doc, options);
+  const Layout = options.Layout || PdfLayout;
+  const layout = new Layout(doc, options);
   await layout.iniciar();
 
   let numeroItem = 0;
 
-  for (const bloque of blocks) {
+  for (let indice = 0; indice < blocks.length; indice += 1) {
+    const bloque = blocks[indice];
     switch (bloque.type) {
       case 'title':
         layout.titulo(bloque.text);
@@ -75,9 +77,16 @@ async function renderPdf(blocks, options = {}) {
       case 'note':
         layout.nota(bloque.text);
         break;
-      case 'field':
-        layout.campo(bloque.label, bloque.value);
+      case 'field': {
+        if (layout.fichaIngreso) {
+          const campos = [bloque];
+          while (blocks[indice + 1]?.type === 'field') campos.push(blocks[++indice]);
+          layout.cuadriculaCampos(campos);
+        } else {
+          layout.campo(bloque.label, bloque.value);
+        }
         break;
+      }
       case 'kvTable':
         layout.tablaKv(bloque.rows);
         break;
@@ -101,6 +110,7 @@ async function renderPdf(blocks, options = {}) {
   // Crear los campos AcroForm sobre las coordenadas registradas por el layout.
   const form = doc.getForm();
   const contadores = new Map();
+  const fuenteFormulario = layout.fuenteFormulario || layout.fuente;
 
   for (const c of layout.campos) {
     const base = nombreBase(c.label);
@@ -117,11 +127,11 @@ async function renderPdf(blocks, options = {}) {
       height: c.height,
       borderWidth: 0,
       textColor: rgb(0.1, 0.1, 0.1),
-      font: layout.fuente,
+      font: fuenteFormulario,
     });
   }
 
-  form.updateFieldAppearances(layout.fuente);
+  form.updateFieldAppearances(fuenteFormulario);
 
   doc.setCreationDate(FECHA_FIJA);
   doc.setModificationDate(FECHA_FIJA);

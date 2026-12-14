@@ -6,6 +6,7 @@ const { spawnSync } = require('node:child_process');
 const { descubrirModulos, construir, escribirManifiesto } = require('../../tools/build.js');
 const { note, field } = require('../../tools/blocks.js');
 const cliente = require('./cliente.json');
+const { AlikaPdfLayout } = require('./layout-pdf.js');
 
 const CONTRATOS = {
   mantenimiento_destajo: '02a_contrato_mantenimiento_destajo',
@@ -88,7 +89,11 @@ async function generar(entrada, destino) {
       return true;
     });
     for (const modulo of incluidos) {
-      const definicion = { ...modulo.definicion, empresa: cliente.empresa, blocks: () => {
+      const titulo = modulo.id.startsWith('02') && modulo.id.includes('contrato')
+        ? 'CONTRATO INDIVIDUAL DE TRABAJO'
+        : modulo.filename.replaceAll('_', ' ').toUpperCase();
+      const definicion = { ...modulo.definicion, empresa: cliente.empresa,
+        pdf: { Layout: AlikaPdfLayout, id: modulo.id, titulo }, blocks: () => {
         const bloques = personalizar(modulo.definicion.blocks({ ...cliente, trabajador: persona }), persona);
         if (modulo.dir !== '02_CONTRATOS') {
           bloques.splice(1, 0, note('Borrador. Requiere revisión por abogado laboralista antes de su uso formal.'));

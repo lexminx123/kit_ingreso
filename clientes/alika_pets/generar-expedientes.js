@@ -69,8 +69,9 @@ async function generar(entrada, destino) {
   }
   if (!Array.isArray(personas) || personas.length === 0) throw new Error('Indique al menos una persona.');
   const slugs = new Set(personas.map(({ slug }) => slug));
-  if (slugs.size !== personas.length || personas.some(({ slug, modalidad, nombre }) =>
-    typeof nombre !== 'string' || !nombre.trim() || typeof slug !== 'string' || !/^[a-z][a-z0-9_]*$/.test(slug) || !Object.hasOwn(CONTRATOS, modalidad))) {
+  if (slugs.size !== personas.length || personas.some(({ slug, modalidad, nombre, destajoComplementario }) =>
+    typeof nombre !== 'string' || !nombre.trim() || typeof slug !== 'string' || !/^[a-z][a-z0-9_]*$/.test(slug) || !Object.hasOwn(CONTRATOS, modalidad)
+    || (destajoComplementario && modalidad !== 'auxiliar_destajo'))) {
     throw new Error('Cada persona requiere nombre, identificador distinto y modalidad válida.');
   }
   const modulos = descubrirModulos(path.resolve(__dirname, '..')).filter(({ slug }) => slug === cliente.slug);

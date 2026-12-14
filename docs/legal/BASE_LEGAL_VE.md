@@ -157,6 +157,10 @@ URLs: [lottt-173](https://tugacetaoficial.com/laboral/lottt-articulo-173/), [lot
 
 **Base para prestaciones sociales (art. 122 LOTTT).** Para salario variable, la base integra los conceptos salariales del promedio legal, con las alícuotas de bono vacacional y utilidades. [Texto oficial](https://www.incret.gob.ve/public/documentos/LEY_ORGANICA_DEL_TRABAJO_LOS_TRABAJADORES_Y_LAS_TRABAJADORAS.pdf#page=60).
 
+**Pago en feriados (arts. 120 y 184 LOTTT).** El domingo es feriado. El trabajo en día feriado se liquida con el salario del día y la remuneración adicional por la labor prestada con el recargo legal. [Texto oficial del pago](https://www.incret.gob.ve/public/documentos/LEY_ORGANICA_DEL_TRABAJO_LOS_TRABAJADORES_Y_LAS_TRABAJADORAS.pdf#page=59) · [Días feriados](https://www.incret.gob.ve/public/documentos/LEY_ORGANICA_DEL_TRABAJO_LOS_TRABAJADORES_Y_LAS_TRABAJADORAS.pdf#page=79).
+
+**Oportunidad de pago (art. 126 LOTTT).** El lapso de pago se acuerda hasta una quincena. Puede alcanzar un mes si el trabajador recibe alimentación y vivienda del patrono. [Texto oficial](https://www.incret.gob.ve/public/documentos/LEY_ORGANICA_DEL_TRABAJO_LOS_TRABAJADORES_Y_LAS_TRABAJADORAS.pdf#page=60).
+
 **Recibo de pago (art. 106 LOTTT).** URL: [lottt-104](https://tugacetaoficial.com/laboral/lottt-articulo-104/), [lottt-105](https://tugacetaoficial.com/laboral/lottt-articulo-105/).
 **Clave:** los "bonos no salariales" invocan el **art. 105**, no un supuesto "parágrafo del art. 104". Fijar montos no salariales por encima del salario mínimo es válido **solo** si son reales beneficios sociales (art. 105) o percepciones accidentales; si se pagan en dinero fijo y periódico tienden a ser salario (art. 104) — riesgo de reclamo. Ver §5.
 

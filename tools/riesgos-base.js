@@ -676,21 +676,21 @@ function filaRiesgo(item) {
  * @param {string} area     Clave de área (cocina, cajero, ...).
  * @returns {Array} Bloques declarativos.
  */
-function buildNotificacion(cliente, area) {
-  const cfg = AREAS[area];
+function buildNotificacion(cliente, area, perfil) {
+  const cfg = perfil || AREAS[area];
   if (!cfg) throw new Error(`Área desconocida: "${area}".`);
 
   const empresa = nombreEmpresa(cliente);
   const representante = (cliente && cliente.representante) || {};
-  const riesgos = RIESGOS_POR_AREA[area];
-  const epp = EPP_POR_AREA[area];
+  const riesgos = perfil?.riesgos || RIESGOS_POR_AREA[area];
+  const epp = perfil?.epp || EPP_POR_AREA[area];
 
   const matriz = riesgos.map(filaRiesgo);
   const filasEpp = epp.map((item) => [item, '', '', '']);
 
   return [
     b.title(`NOTIFICACIÓN DE RIESGOS LABORALES — ${cfg.titulo}`),
-    b.subtitle(`${empresa} · Actividad gastronómica`),
+    b.subtitle(`${empresa} · ${perfil?.actividad || 'Actividad gastronómica'}`),
 
     b.p(
       'En cumplimiento del deber de informar, notifico al trabajador(ra) los riesgos ' +
@@ -706,6 +706,7 @@ function buildNotificacion(cliente, area) {
     b.field('Fecha de ingreso'),
 
     b.chapter('2. Matriz de riesgos (probabilidad × consecuencia)'),
+    ...(perfil?.validacion ? [b.note(perfil.validacion)] : []),
     b.p(
       'Escala: Probabilidad (P) y Consecuencia (C) de 1 (baja) a 3 (alta). ' +
         'Nivel = P × C: 1–2 Bajo, 3–4 Medio, 6–9 Alto.',

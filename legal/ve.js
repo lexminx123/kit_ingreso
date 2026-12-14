@@ -67,6 +67,10 @@ const ENTRADAS = {
   lottt_79_despido: articulo(LOTTT, '79', 'Causas justificadas de despido.'),
   lottt_81_preaviso: articulo(LOTTT, '81', 'Preaviso por retiro.'),
   lottt_104_salario: articulo(LOTTT, '104', 'Definición de salario.'),
+  lottt_112_formas_salario: articulo({ ...LOTTT, fuente: 'https://www.incret.gob.ve/public/documentos/LEY_ORGANICA_DEL_TRABAJO_LOS_TRABAJADORES_Y_LAS_TRABAJADORAS.pdf#page=58' }, '112', 'Formas de estipular el salario. La forma de cálculo no determina la duración del contrato.'),
+  lottt_114_destajo: articulo({ ...LOTTT, fuente: 'https://www.incret.gob.ve/public/documentos/LEY_ORGANICA_DEL_TRABAJO_LOS_TRABAJADORES_Y_LAS_TRABAJADORAS.pdf#page=58' }, '114', 'El destajo se mide por el resultado de la obra y tiene como piso la remuneración por tiempo para la misma labor.'),
+  lottt_116_informacion_destajo: articulo({ ...LOTTT, fuente: 'https://www.incret.gob.ve/public/documentos/LEY_ORGANICA_DEL_TRABAJO_LOS_TRABAJADORES_Y_LAS_TRABAJADORAS.pdf#page=59' }, '116', 'Deber de publicar y notificar por escrito la forma de calcular el salario a destajo.'),
+  lottt_122_base_prestaciones: articulo({ ...LOTTT, fuente: 'https://www.incret.gob.ve/public/documentos/LEY_ORGANICA_DEL_TRABAJO_LOS_TRABAJADORES_Y_LAS_TRABAJADORAS.pdf#page=60' }, '122', 'Base salarial para prestaciones e indemnizaciones, con reglas para salario variable y alícuotas.'),
   lottt_131_utilidades: articulo(
     LOTTT,
     '131',

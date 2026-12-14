@@ -135,7 +135,7 @@ function tablaRemuneracion(remuneracion) {
  * @param {object} cargo    Uno de los cargos declarados en cliente.cargos.
  * @returns {Array} Bloques para tools/blocks.js.
  */
-function buildContrato(cliente, cargo) {
+function buildContrato(cliente, cargo, condiciones = {}) {
   if (!cliente || !cliente.empresa) {
     throw new Error('buildContrato requiere el objeto cliente con "empresa".');
   }
@@ -154,6 +154,7 @@ function buildContrato(cliente, cargo) {
 
   return [
     b.title('CONTRATO INDIVIDUAL DE TRABAJO'),
+    ...(condiciones.aviso || []),
     b.subtitle(`${cliente.empresa} — RIF ${cliente.rif}`),
     b.p(
       'Entre LA EMPRESA y EL(LA) TRABAJADOR(A) se suscribe el presente Contrato Individual ' +
@@ -169,8 +170,8 @@ function buildContrato(cliente, cargo) {
         `Identidad N° ${r.ci || '[COMPLETAR]'}, en su condición de ${r.cargo || '[COMPLETAR]'}.`,
     ),
     b.p('EL(LA) TRABAJADOR(A):'),
-    b.field('Nombre y Apellido'),
-    b.field('Cédula de Identidad'),
+    b.field('Nombre y Apellido', { value: condiciones.trabajador?.nombre }),
+    b.field('Cédula de Identidad', { value: condiciones.trabajador?.cedula }),
     b.field('Nacionalidad'),
     b.field('Fecha de nacimiento'),
     b.field('Estado civil'),
@@ -187,6 +188,8 @@ function buildContrato(cliente, cargo) {
         'cualquier otra actividad conexa que le encomienden sus superiores.',
     ),
 
+    ...(condiciones.lugar || []),
+
     // 3) Funciones del cargo
     b.chapter('TERCERA. FUNCIONES DEL CARGO'),
     b.p('Son funciones propias del cargo, sin carácter taxativo, las siguientes:'),
@@ -200,14 +203,15 @@ function buildContrato(cliente, cargo) {
         'terminación.',
     ),
     b.legalRef('lottt_60_modalidades'),
+    ...(condiciones.inicio || []),
 
     // 5) Jornada
     b.chapter('QUINTA. JORNADA DE TRABAJO'),
-    b.p(
+    ...(condiciones.jornada || [b.p(
       `La jornada será ${jornada.tipo || 'diurna'}, de ${jornada.horas_diarias || 8} horas ` +
         `diarias y ${jornada.horas_semanales || 40} horas semanales, distribuida conforme al ` +
         'horario que LA EMPRESA establezca por área.',
-    ),
+    )]),
     b.legalRef('lottt_173_jornada'),
     b.legalRef('crbv_90_jornada'),
 
@@ -235,23 +239,23 @@ function buildContrato(cliente, cargo) {
       'EL(LA) TRABAJADOR(A) percibirá la remuneración que a continuación se detalla, según el ' +
         'esquema pactado entre las partes:',
     ),
-    tablaRemuneracion(rem),
+    ...(condiciones.remuneracion || [tablaRemuneracion(rem),
     b.note(
       `La base de cálculo para las prestaciones sociales y demás conceptos salariales será de ` +
         `USD ${Number(rem.base_prestaciones_usd || 0).toFixed(2)} mensuales, conforme al ` +
         'esquema de remuneración pactado.',
-    ),
+    )]),
     b.legalRef('lottt_104_salario'),
     b.legalRef('crbv_91_salario'),
 
     // 9) Beneficio de alimentación
     b.chapter('NOVENA. BENEFICIO DE ALIMENTACIÓN'),
-    b.p(
+    ...(condiciones.alimentacion || [b.p(
       'LA EMPRESA otorgará a EL(LA) TRABAJADOR(A) el beneficio de alimentación (cestaticket) ' +
         'en la modalidad y por el monto previsto en el esquema de remuneración, conforme a la ' +
         'ley que rige la materia.',
     ),
-    b.legalRef('lat_2004_alimentacion'),
+    b.legalRef('lat_2004_alimentacion')]),
 
     // 10) Prestaciones sociales
     b.chapter('DÉCIMA. PRESTACIONES SOCIALES'),
@@ -324,12 +328,12 @@ function buildContrato(cliente, cargo) {
 
     // 16) Confidencialidad
     b.chapter('DÉCIMA SEXTA. CONFIDENCIALIDAD'),
-    b.p(
+    ...(condiciones.confidencialidad || [b.p(
       'EL(LA) TRABAJADOR(A) se obliga a mantener en reserva las recetas, precios, proveedores, ' +
         'información financiera y demás datos confidenciales de LA EMPRESA, así como los datos ' +
         'personales de clientes y trabajadores. Esta obligación subsiste después de la ' +
         'terminación de la relación laboral.',
-    ),
+    )]),
     b.legalRef('crbv_28_habeas_data'),
 
     // 17) Uso de bienes, equipos y caja
@@ -376,8 +380,9 @@ function buildContrato(cliente, cargo) {
       'Las partes declaran haber leído y comprendido el contenido íntegro de este contrato y ' +
         'lo firman por duplicado, quedando un ejemplar en poder de cada una.',
     ),
+    ...(condiciones.firma || []),
     b.signatureBlock([
-      { rol: 'EL(LA) TRABAJADOR(A)' },
+      { rol: 'EL(LA) TRABAJADOR(A)', nombre: condiciones.trabajador?.nombre, ci: condiciones.trabajador?.cedula },
       {
         rol: 'LA EMPRESA',
         nombre: r.nombre,
